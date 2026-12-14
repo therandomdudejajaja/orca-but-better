@@ -295,7 +295,7 @@ end
 
 trackConn(RunService.RenderStepped:Connect(function(dt)
 	local clampedDt = math.min(dt, 0.05)
-	for anim in pairs(ActiveAnimations) do
+	for anim in pairs(table.clone(ActiveAnimations)) do
 		anim:step(clampedDt)
 	end
 end))
@@ -2368,7 +2368,7 @@ local function makeGlow(parent: Instance, radiusKey: "Size70" | "Size146" | "Siz
 	return img, grad
 end
 
-local function attachAcrylic(parentFrame: Frame): () -> ()
+local function attachAcrylic(parentFrame: Frame): (boolean, number?) -> ()
 	local model = trackInst(Instance.new("Model"))
 	model.Name = "OrcaAcrylic"
 
@@ -2439,9 +2439,9 @@ local function attachAcrylic(parentFrame: Frame): () -> ()
 		local cf = CFrame.fromMatrix((tl3 + br3) / 2, cam.CFrame.XVector, cam.CFrame.YVector, cam.CFrame.ZVector)
 
 		horiz.CFrame = cf
-		(horiz:FindFirstChildOfClass("SpecialMesh") :: SpecialMesh).Scale = Vector3.new(w - rad * 2, h, 0)
+		;(horiz:FindFirstChildOfClass("SpecialMesh") :: SpecialMesh).Scale = Vector3.new(w - rad * 2, h, 0)
 		vert.CFrame = cf
-		(vert:FindFirstChildOfClass("SpecialMesh") :: SpecialMesh).Scale = Vector3.new(w, h - rad * 2, 0)
+		;(vert:FindFirstChildOfClass("SpecialMesh") :: SpecialMesh).Scale = Vector3.new(w, h - rad * 2, 0)
 
 		topLeft.CFrame = cf * CFrame.new(-w / 2 + rad, h / 2 - rad, 0) * rot90
 		;(topLeft:FindFirstChildOfClass("SpecialMesh") :: SpecialMesh).Scale = Vector3.new(0, rad * 2, rad * 2)
@@ -2496,7 +2496,7 @@ local function createCard(parent: Instance, cfg: {
 	frame.BackgroundTransparency = 1
 	frame.Parent = parent
 
-	local closedPos = UDim2.new(UDim.new(), cfg.position.Y)
+	local closedPos = UDim2.new(UDim.new(0, 0), cfg.position.Y)
 		- px((cfg.size.X.Offset + 48) * 2 - cfg.position.X.Offset, 0)
 		- px(cfg.size.X.Offset + 48 * 2, 0)
 
@@ -4484,7 +4484,7 @@ do
 		lblGrad.Transparency = TEXT_FADE
 		lblGrad.Parent = lbl
 
-		local pHead = Instance.new("ImageLabel")
+local pHead = Instance.new("ImageLabel")
 		pHead.Image = "https://www.roblox.com/headshot-thumbnail/image?userId=" .. tostring(plr.UserId) .. "&width=60&height=60&format=png"
 		pHead.Size = px(ENTRY_HEIGHT, ENTRY_HEIGHT)
 		pHead.BackgroundTransparency = 1
@@ -4547,7 +4547,7 @@ do
 
 			local tBg = selected and th.accent or (hovered and (thm.backgroundHovered or thm.background:Lerp(thm.accent, 0.1)) or thm.background)
 			local tGlCol = selected and th.accent or (hovered and (thm.backgroundHovered or thm.dropshadow:Lerp(thm.accent, 0.5)) or thm.dropshadow)
-			local tGlTr = selected and thm.glowTransparency or (hovered and lerpNumber(thm.dropshadowTransparency, thm.glowTransparency, 0.5) or thm.dropshadowTransparency)
+			local tGlTr = selected and th.glowTransparency or (hovered and lerpNumber(thm.dropshadowTransparency, thm.glowTransparency, 0.5) or thm.dropshadowTransparency)
 			local tFg = (selected and thm.foregroundAccent) and thm.foregroundAccent or thm.foreground
 			local tTxTr = selected and 0 or (hovered and thm.foregroundTransparency / 2 or thm.foregroundTransparency)
 
